@@ -96,37 +96,3 @@ export async function likeList(req, res) {
     res.status(500).json({ message: "Failed to like/unlike experience" });
   }
 }
-
-// export async function likeList(req, res) {
-//   try {
-//     const { userId } = req.body;
-//     const { id } = req.params;
-
-//     const list = await List.findById(id);
-//     if (!list) {
-//       return res.status(404).json({ message: "Experience not found" });
-//     }
-
-//     const alreadyLiked = list.likes.some(
-//       (uid) => uid.toString() === userId
-//     );
-
-//     if (alreadyLiked) {
-//       // remove like
-//       list.likes = list.likes.filter(
-//         (uid) => uid.toString() !== userId
-//       );
-//     } else {
-//       // add like
-//       list.likes.push(userId);
-//     }
-
-//     await list.save();
-
-//     res.json(list);
-
-//   } catch (err) {
-//     console.error(err);
-//     res.status(500).json({ message: "Failed to like/unlike experience" });
-//   }
-// }
